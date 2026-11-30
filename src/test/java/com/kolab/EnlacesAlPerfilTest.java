@@ -7,22 +7,23 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.kolab.oferta.OfertaForm;
-import com.kolab.oferta.OfertaService;
-import com.kolab.perfil.PerfilService;
-import com.kolab.solicitud.Modalidad;
-import com.kolab.solicitud.SolicitudForm;
-import com.kolab.solicitud.SolicitudService;
-import com.kolab.usuario.DetallesUsuarioService;
-import com.kolab.usuario.RegistroForm;
-import com.kolab.usuario.Rol;
-import com.kolab.usuario.UsuarioAutenticado;
-import com.kolab.usuario.UsuarioRepository;
-import com.kolab.usuario.UsuarioService;
+import com.kolab.dao.UsuarioRepository;
+import com.kolab.modelo.dto.OfertaForm;
+import com.kolab.modelo.dto.RegistroForm;
+import com.kolab.modelo.dto.SolicitudForm;
+import com.kolab.modelo.entidad.Modalidad;
+import com.kolab.modelo.entidad.Rol;
+import com.kolab.seguridad.DetallesUsuarioService;
+import com.kolab.seguridad.UsuarioAutenticado;
+import com.kolab.servicio.OfertaService;
+import com.kolab.servicio.PerfilService;
+import com.kolab.servicio.SolicitudService;
+import com.kolab.servicio.UsuarioService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -34,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
+@Tag("integracion")
 class EnlacesAlPerfilTest {
 
     private static final long MUSICA = 1L;

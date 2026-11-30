@@ -6,6 +6,59 @@ Todo lo que cambia en KOLAB se anota aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [0.4.0]
+
+### Agregado
+
+- KOLAB publicado en Azure App Service con PostgreSQL flexible. Cada cambio que entra a `develop` se
+  compila y se publica solo con GitHub Actions.
+- Pantalla Monitoreo en el panel del administrador: peticiones, errores, memoria, disco y estado de la
+  base, con Actuator y Micrometer. El log también se escribe en JSON (`logs/kolab.json`).
+- Cada prueba dice su tipo con `@Tag` (unitaria, controlador, integracion o seguridad). Un tipo se corre
+  con `mvnw test -Dgroups=<tipo>` y Actions guarda el reporte HTML de las pruebas.
+- SpotBugs con FindSecBugs para buscar fallas de seguridad en el código, a mano con
+  `mvnw compile spotbugs:check`.
+- Pantalla Historial en el panel del administrador: muestra el log de la aplicación (`logs/kolab.json`)
+  en una tabla con la hora de Lima, el nivel, de qué parte viene y qué pasó. Se filtra por nivel y
+  se busca por texto.
+- El log anota quién publica, cancela, oferta, acepta, cierra y califica, con el número de su cuenta.
+- Botón para ver la contraseña mientras se escribe, en el ingreso, el registro y el cambio de clave.
+- Tarea programada cada hora: anota en el log el estado de KOLAB (peticiones, memoria, disco y base) y
+  avisa con WARN si la memoria o el disco pasan del 80 % o si la base no responde. Se ve en el Historial.
+- El enlace para poner una contraseña nueva llega al correo, enviado con la API de Brevo. Se configura
+  con `KOLAB_BREVO_CLAVE`, `KOLAB_CORREO_REMITENTE` y `KOLAB_URL_PUBLICA`; sin clave no se manda nada.
+- `docs/GUIA-DE-USO.md`: cómo se usa KOLAB pantalla por pantalla, con capturas, también el panel del
+  administrador.
+- `docs/GUIA-DE-INSTALACION.md`: instalar en la PC, variables de entorno, desplegar en Azure, monitoreo y
+  mantenimiento.
+
+### Corregido
+
+- Publicar ya no acepta una fecha deseada que ya pasó.
+- La hora de lectura de Monitoreo sale en hora de Lima. En el servidor de Azure salía en UTC.
+- El Historial lleva el menú del panel del administrador y no el del mercado.
+- El Javadoc de `UsuarioService` nombraba una excepción sin su paquete y `mvnw javadoc:javadoc` fallaba.
+- Si la página de ingreso quedó abierta más de 30 minutos, al enviar vuelve al ingreso con un aviso en vez de
+  mostrar la página de error. Vale para el mercado y para el panel.
+
+### Eliminado
+
+- El perfil `https` para probar con certificado en la PC y su script: el servidor de Azure ya da
+  HTTPS.
+
+### Seguridad
+
+- El log cambia cualquier salto de línea del mensaje por `_`: un dato que escribe la persona, como un
+  correo con un salto de línea, ya no puede inventar una línea falsa en el log.
+
+### Cambiado
+
+- El código pasa de paquetes por dominio a paquetes por capa: `controlador`, `servicio` (con `impl` y
+  `excepcion`), `dao`, `modelo` (`entidad` y `dto`), `seguridad`, `configuracion` y `util`.
+- El workflow de Azure tiene nombres en español y compila con `package` en vez de `install`.
+- `ARQUITECTURA.md` explica el servidor en Azure y con qué usuario se conecta ahí la aplicación.
+- El README enlaza las guías, dice dónde está publicado KOLAB y ya no dice que falta el correo.
+
 ## [0.3.2]
 
 ### Cambiado
